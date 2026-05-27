@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plantilla Flask</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+  <!-- Inyectar tema activo desde el servidor (SSR) -->
+  <script>
+    window.__ACTIVE_THEME__ = {{ active_theme|safe }};
+  </script>
+</head>
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="layout">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-top-row">
+          <span class="header-tag">v2.0.0</span>
+          <!-- Botón abrir panel de temas -->
+          <button class="btn-theme-toggle" id="btnThemeToggle" title="Personalizar colores">
+            <span class="theme-icon">◑</span>
+            <span>Temas</span>
+          </button>
+        </div>
+        <h1 class="site-title">
+          <span class="title-line">Plantilla</span>
+          <span class="title-line accent">Flask</span>
+        </h1>
+        <p class="site-subtitle">Arquitectura modular · Diseño responsivo · Temas persistentes</p>
+      </div>
+      <p class="site-subtitle">Alex Muñoz</p>
+      <div class="header-deco" aria-hidden="true">
+        <div class="deco-ring deco-ring--1"></div>
+        <div class="deco-ring deco-ring--2"></div>
+        <div class="deco-ring deco-ring--3"></div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <p class="section-label">Acciones disponibles</p>
+      <div class="btn-grid">
+
+        <button class="action-btn" data-action="inicio" data-index="01">
+          <span class="btn-index">01</span>
+          <span class="btn-icon">⌂</span>
+          <span class="btn-label">Inicio</span>
+          <span class="btn-desc">Volver al punto de partida</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <button class="action-btn" data-action="explorar" data-index="02">
+          <span class="btn-index">02</span>
+          <span class="btn-icon">◎</span>
+          <span class="btn-label">Explorar</span>
+          <span class="btn-desc">Descubrir contenidos</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <button class="action-btn" data-action="configurar" data-index="03">
+          <span class="btn-index">03</span>
+          <span class="btn-icon">⚙</span>
+          <span class="btn-label">Configurar</span>
+          <span class="btn-desc">Ajustar preferencias</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <button class="action-btn" data-action="contacto" data-index="04">
+          <span class="btn-index">04</span>
+          <span class="btn-icon">◈</span>
+          <span class="btn-label">Contacto</span>
+          <span class="btn-desc">Ponerse en contacto</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+      </div>
+    </main>
+
+    <!-- Footer info bar -->
+    <footer class="site-footer">
+      <div class="footer-bar" id="footerBar">
+        <div class="footer-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-label" id="statusLabel">Selecciona una acción</span>
+        </div>
+        <div class="footer-message" id="footerMessage">
+          <span class="msg-icon" id="msgIcon">◌</span>
+          <span class="msg-text" id="msgText">Haz clic en cualquiera de los botones para continuar</span>
+        </div>
+        <div class="footer-meta">
+          <span class="meta-time" id="metaTime">—</span>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /.layout -->
+
+
+  <!-- ══════════════════════════════════════════════════
+       PANEL DE TEMAS
+  ══════════════════════════════════════════════════ -->
+  <div class="theme-overlay" id="themeOverlay"></div>
+
+  <aside class="theme-panel" id="themePanel" aria-hidden="true">
+    <div class="tp-header">
+      <h2 class="tp-title">◑ Personalizar tema</h2>
+      <button class="tp-close" id="btnThemeClose" title="Cerrar">✕</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tp-tabs">
+      <button class="tp-tab active" data-tab="editor">Editor</button>
+      <button class="tp-tab" data-tab="library">Biblioteca</button>
+      <button class="tp-tab" data-tab="io">Imp / Exp</button>
+    </div>
+
+    <!-- TAB: Editor de colores -->
+    <div class="tp-body" id="tab-editor">
+      <p class="tp-hint">Los cambios se aplican en tiempo real y se guardan automáticamente.</p>
+
+      <div class="color-fields" id="colorFields">
+        <!-- Generado por JS -->
+      </div>
+
+      <div class="tp-actions">
+        <button class="tp-btn tp-btn--ghost" id="btnReset">↺ Restaurar default</button>
+        <button class="tp-btn tp-btn--accent" id="btnSaveLib">＋ Guardar en biblioteca</button>
+      </div>
+    </div>
+
+    <!-- TAB: Biblioteca -->
+    <div class="tp-body hidden" id="tab-library">
+      <p class="tp-hint">Temas guardados. Haz clic en uno para aplicarlo.</p>
+      <div class="theme-library" id="themeLibrary">
+        <!-- Generado por JS -->
+      </div>
+      <p class="tp-empty" id="libEmpty">No hay temas guardados aún.</p>
+    </div>
+
+    <!-- TAB: Importar / Exportar -->
+    <div class="tp-body hidden" id="tab-io">
+      <p class="tp-hint">Exporta el tema actual como JSON o pega uno para importarlo.</p>
+
+      <div class="io-section">
+        <label class="io-label">Exportar tema activo</label>
+        <textarea class="io-textarea" id="exportArea" readonly></textarea>
+        <div class="io-row">
+          <button class="tp-btn tp-btn--ghost" id="btnCopyExport">⎘ Copiar</button>
+          <button class="tp-btn tp-btn--ghost" id="btnDownloadExport">↓ Descargar .json</button>
+        </div>
+      </div>
+
+      <div class="io-section">
+        <label class="io-label">Importar tema (pegar JSON)</label>
+        <textarea class="io-textarea" id="importArea" placeholder='{"--bg":"#fff", "--text":"#000", ...}'></textarea>
+        <div class="io-row">
+          <button class="tp-btn tp-btn--accent" id="btnApplyImport">✓ Aplicar importado</button>
+          <label class="tp-btn tp-btn--ghost io-file-label">
+            ↑ Desde archivo
+            <input type="file" accept=".json" id="importFileInput" style="display:none" />
+          </label>
+        </div>
+        <p class="io-error hidden" id="importError">JSON inválido o faltan variables.</p>
+      </div>
+    </div>
+
+  </aside>
+
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

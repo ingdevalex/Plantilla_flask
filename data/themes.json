@@ -1,0 +1,31 @@
+{
+  "active": {
+    "--bg": "#0a0a0f",
+    "--surface": "#111118",
+    "--border": "#1e1e2e",
+    "--border-hi": "#2e2e4e",
+    "--text": "#e8e8f0",
+    "--muted": "#5a5a7a",
+    "--accent": "#ff9500",
+    "--accent-2": "#00f0b4",
+    "--accent-3": "#d4ff00",
+    "--accent-4": "#ff0f0f"
+  },
+  "library": [
+    {
+      "name": "tema_alex",
+      "vars": {
+        "--bg": "#0a0a0f",
+        "--surface": "#111118",
+        "--border": "#1e1e2e",
+        "--border-hi": "#2e2e4e",
+        "--text": "#e8e8f0",
+        "--muted": "#5a5a7a",
+        "--accent": "#ff6d1f",
+        "--accent-2": "#f06a9c",
+        "--accent-3": "#6af0c8",
+        "--accent-4": "#2bff00"
+      }
+    }
+  ]
+}
